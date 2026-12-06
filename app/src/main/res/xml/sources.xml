@@ -25,6 +25,12 @@
     </PreferenceCategory>
 
     <PreferenceCategory app:title="@string/category_custom_videos_and_feeds">
+        <SwitchPreferenceCompat
+            app:key="bing_photos_enabled"
+            app:title="@string/bing_source_title"
+            app:summary="@string/bing_source_summary"
+            app:defaultValue="false" />
+
         <Preference
             app:title="@string/sources_local_title"
             app:summary="@string/sources_local_summary"

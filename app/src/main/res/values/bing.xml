@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bing_app_name">Aerial Views Bing</string>
+    <string name="bing_source_title">Bing China daily photos</string>
+    <string name="bing_source_summary">Download eight photos from cn.bing.com on screensaver start, once per China calendar day. Keep cached photos offline. No background scheduler.</string>
+</resources>

@@ -34,6 +34,7 @@ import com.neilturner.aerialviews.providers.Comm1MediaProvider
 import com.neilturner.aerialviews.providers.Comm2MediaProvider
 import com.neilturner.aerialviews.providers.LocalMediaProvider
 import com.neilturner.aerialviews.providers.MediaProvider
+import com.neilturner.aerialviews.providers.bing.BingMediaProvider
 import com.neilturner.aerialviews.providers.custom.CustomFeedProvider
 import com.neilturner.aerialviews.providers.immich.ImmichMediaProvider
 import com.neilturner.aerialviews.providers.ncmemories.NCMemoriesMediaProvider
@@ -112,6 +113,7 @@ class MediaService(
             providers.add(NCMemoriesMediaProvider(context, NCMemoriesMediaPrefs))
             providers.add(AppleMediaProvider(context, AppleVideoPrefs))
             providers.add(CustomFeedProvider(context, CustomFeedPrefs))
+            providers.add(BingMediaProvider(context))
         }
         providers.sortBy { it.type == ProviderSourceType.REMOTE }
     }

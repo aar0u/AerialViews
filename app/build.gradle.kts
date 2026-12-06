@@ -26,11 +26,11 @@ android {
     var betaVersion = ""
     val keyProps = loadProperties("secrets.properties")
     defaultConfig {
-        applicationId = "com.neilturner.aerialviews"
+        applicationId = "com.neilturner.aerialviews.bing"
         minSdk = 24 // Android v7
         targetSdk = 37
         versionCode = 157
-        versionName = "1.9.1"
+        versionName = "1.9.1-bing1"
         betaVersion = "-beta1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -114,9 +114,9 @@ android {
             val openWeather = keyProps.getProperty("openWeather", "")
             buildConfigField("String", "OPEN_WEATHER", "\"$openWeather\"")
 
-            manifestPlaceholders["analyticsCollectionEnabled"] = true
-            manifestPlaceholders["crashlyticsCollectionEnabled"] = true
-            manifestPlaceholders["performanceCollectionEnabled"] = true
+            manifestPlaceholders["analyticsCollectionEnabled"] = false
+            manifestPlaceholders["crashlyticsCollectionEnabled"] = false
+            manifestPlaceholders["performanceCollectionEnabled"] = false
         }
     }
 
@@ -174,7 +174,7 @@ android {
             dimension = "version"
         }
         create("fdroid") {
-            signingConfig = signingConfigs.getByName("release")
+            signingConfig = null
             dimension = "version"
 
             // The F-Droid flavor leaves the Firebase libraries out (see firebaseFlavors below), so
@@ -290,6 +290,11 @@ tasks.withType<Test>().configureEach {
         events("started", "skipped", "passed", "failed")
         showStandardStreams = true
     }
+}
+
+// Fork builds must not upload artifacts to the upstream Firebase project.
+tasks.matching { it.name.startsWith("uploadCrashlytics") }.configureEach {
+    enabled = false
 }
 
 fun loadProperties(fileName: String): Properties {

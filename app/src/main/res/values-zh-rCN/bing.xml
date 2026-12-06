@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bing_app_name">Aerial Views 必应版</string>
+    <string name="bing_source_title">必应中国每日图片</string>
+    <string name="bing_source_summary">屏保启动时从 cn.bing.com 下载最近八张图片，每个中国自然日更新一次。断网使用缓存，不添加后台定时任务。</string>
+</resources>
